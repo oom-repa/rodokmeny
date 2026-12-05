@@ -29,7 +29,13 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
   }
 
   return (
-    <form action={submit} className="mx-auto mt-16 flex max-w-sm flex-col gap-3 px-4">
+    <form
+      // onSubmit místo action: po chybě (špatné heslo) zůstane vyplněný e-mail
+      onSubmit={(e) => {
+        e.preventDefault();
+        submit(new FormData(e.currentTarget));
+      }}
+      className="mx-auto mt-16 flex max-w-sm flex-col gap-3 px-4">
       <h1 className="text-2xl font-bold">{mode === "sign-up" ? "Registrace" : "Přihlášení"}</h1>
       {mode === "sign-up" && <input name="name" placeholder="Jméno" required className="input" />}
       <input name="email" type="email" placeholder="E-mail" required className="input" />
