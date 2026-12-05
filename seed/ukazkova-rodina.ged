@@ -1,0 +1,317 @@
+0 HEAD
+1 SOUR RODOKMENY
+1 GEDC
+2 VERS 5.5.1
+2 FORM LINEAGE-LINKED
+1 CHAR UTF-8
+1 NOTE Vymyšlená ukázková rodina – žádné skutečné osoby.
+0 @I1@ INDI
+1 NAME Václav /Vávra/
+1 SEX M
+1 BIRT
+2 DATE ABT 1864
+2 PLAC Litomyšl
+1 DEAT
+2 DATE 1931
+2 PLAC Litomyšl
+1 OCCU kolář
+0 @I2@ INDI
+1 NAME Kateřina /Pokorná/
+1 NAME Kateřina /Vávrová/
+2 TYPE married
+1 SEX F
+1 BIRT
+2 DATE 1869
+2 PLAC Vysoké Mýto
+1 DEAT
+2 DATE 1938
+2 PLAC Litomyšl
+0 @I3@ INDI
+1 NAME Josef /Vávra/
+1 SEX M
+1 BIRT
+2 DATE 12 MAR 1895
+2 PLAC Litomyšl
+1 DEAT
+2 DATE 4 NOV 1968
+2 PLAC Litomyšl
+1 OCCU truhlář
+1 NOTE Vyučil se u **mistra Holuba**, dílnu převzal po otci.
+2 CONT
+2 CONT - 1914–1918 na italské frontě
+2 CONT - 1921 svatba v Litomyšli
+0 @I4@ INDI
+1 NAME Marie /Horáková/
+1 NAME Marie /Vávrová/
+2 TYPE married
+1 SEX F
+1 BIRT
+2 DATE 2 FEB 1898
+2 PLAC Svitavy
+1 DEAT
+2 DATE 1971
+2 PLAC Litomyšl
+1 OCCU švadlena
+0 @I5@ INDI
+1 NAME František /Kubíček/
+1 SEX M
+1 BIRT
+2 DATE ABT 1890
+2 PLAC Polička
+1 DEAT
+2 DATE 1955
+2 PLAC Polička
+1 OCCU rolník
+0 @I6@ INDI
+1 NAME Anna /Šimková/
+1 NAME Anna /Kubíčková/
+2 TYPE married
+1 SEX F
+1 BIRT
+2 DATE 1893
+2 PLAC Polička
+1 DEAT
+2 DATE 1940
+2 PLAC Polička
+0 @I7@ INDI
+1 NAME Ludmila /Malá/
+1 NAME Ludmila /Kubíčková/
+2 TYPE married
+1 SEX F
+1 BIRT
+2 DATE 1902
+2 PLAC Svitavy
+1 DEAT
+2 DATE 1979
+2 PLAC Polička
+0 @I8@ INDI
+1 NAME Karel /Vávra/
+1 SEX M
+1 BIRT
+2 DATE 3 JUN 1922
+2 PLAC Litomyšl
+1 DEAT
+2 DATE 17 AUG 2001
+2 PLAC Brno
+1 OCCU učitel
+0 @I9@ INDI
+1 NAME Božena /Kubíčková/
+1 NAME Božena /Vávrová/
+2 TYPE married
+1 SEX F
+1 BIRT
+2 DATE 21 SEP 1925
+2 PLAC Polička
+1 DEAT
+2 DATE 2010
+2 PLAC Brno
+1 OCCU zdravotní sestra
+0 @I10@ INDI
+1 NAME Jaroslav /Vávra/
+1 SEX M
+1 BIRT
+2 DATE 1926
+2 PLAC Litomyšl
+1 DEAT
+2 DATE 1999
+2 PLAC Pardubice
+1 OCCU strojvedoucí
+0 @I11@ INDI
+1 NAME Vlasta /Kubíčková/
+1 NAME Vlasta /Novotná/
+2 TYPE married
+1 SEX F
+1 BIRT
+2 DATE 8 JAN 1944
+2 PLAC Polička
+0 @I12@ INDI
+1 NAME Jan /Novotný/
+1 SEX M
+1 BIRT
+2 DATE 1940
+2 PLAC Svitavy
+1 DEAT
+2 DATE 2012
+2 PLAC Svitavy
+0 @I13@ INDI
+1 NAME Petr /Vávra/
+1 SEX M
+1 BIRT
+2 DATE 14 FEB 1950
+2 PLAC Brno
+1 OCCU inženýr
+1 ASSO @I10@
+2 RELA Godparent
+0 @I14@ INDI
+1 NAME Jana /Vávrová/
+1 NAME Jana /Dvořáková/
+2 TYPE married
+1 SEX F
+1 BIRT
+2 DATE 30 MAY 1953
+2 PLAC Brno
+1 OCCU lékařka
+0 @I15@ INDI
+1 NAME Eva /Černá/
+1 NAME Eva /Vávrová/
+2 TYPE married
+1 SEX F
+1 BIRT
+2 DATE 1952
+2 PLAC Praha
+0 @I16@ INDI
+1 NAME Hana /Králová/
+1 NAME Hana /Vávrová/
+2 TYPE married
+1 SEX F
+1 BIRT
+2 DATE 11 DEC 1960
+2 PLAC Brno
+0 @I17@ INDI
+1 NAME Martin /Dvořák/
+1 SEX M
+1 BIRT
+2 DATE 1951
+2 PLAC Brno
+1 OCCU architekt
+0 @I18@ INDI
+1 NAME Tomáš /Novotný/
+1 SEX M
+1 BIRT
+2 DATE 1968
+2 PLAC Svitavy
+0 @I19@ INDI
+1 NAME Lukáš /Vávra/
+1 SEX M
+1 BIRT
+2 DATE 7 JUL 1976
+2 PLAC Brno
+1 OCCU programátor
+0 @I20@ INDI
+1 NAME Kateřina /Vávrová/
+1 SEX F
+1 BIRT
+2 DATE 1979
+2 PLAC Brno
+0 @I21@ INDI
+1 NAME Ondřej /Vávra/
+1 SEX M
+1 BIRT
+2 DATE 1990
+2 PLAC Brno
+0 @I22@ INDI
+1 NAME Adéla /Vávrová/
+1 SEX F
+1 BIRT
+2 DATE 1992
+2 PLAC Olomouc
+1 FAMC @F8@
+2 PEDI adopted
+0 @I23@ INDI
+1 NAME Tereza /Dvořáková/
+1 SEX F
+1 BIRT
+2 DATE 1980
+2 PLAC Brno
+0 @I24@ INDI
+1 NAME Michal /Dvořák/
+1 SEX M
+1 BIRT
+2 DATE 1983
+2 PLAC Brno
+0 @I25@ INDI
+1 NAME Lucie /Benešová/
+1 SEX F
+1 BIRT
+2 DATE 1985
+2 PLAC Jihlava
+0 @I26@ INDI
+1 NAME Ema /Vávrová/
+1 SEX F
+1 BIRT
+2 DATE 20 APR 2015
+2 PLAC Brno
+1 ASSO @I23@
+2 RELA Godparent
+0 @I27@ INDI
+1 NAME Jakub /Vávra/
+1 SEX M
+1 BIRT
+2 DATE 2018
+2 PLAC Brno
+0 @F1@ FAM
+1 HUSB @I1@
+1 WIFE @I2@
+1 CHIL @I3@
+1 MARR
+2 DATE 1891
+2 PLAC Litomyšl
+0 @F2@ FAM
+1 HUSB @I3@
+1 WIFE @I4@
+1 CHIL @I8@
+1 CHIL @I10@
+1 MARR
+2 DATE 15 MAY 1921
+2 PLAC Litomyšl
+0 @F3@ FAM
+1 HUSB @I5@
+1 WIFE @I6@
+1 CHIL @I9@
+1 MARR
+2 DATE 1922
+2 PLAC Polička
+0 @F4@ FAM
+1 HUSB @I5@
+1 WIFE @I7@
+1 CHIL @I11@
+1 MARR
+2 DATE 1942
+2 PLAC Polička
+0 @F5@ FAM
+1 HUSB @I8@
+1 WIFE @I9@
+1 CHIL @I13@
+1 CHIL @I14@
+1 MARR
+2 DATE 12 JUN 1948
+2 PLAC Polička
+0 @F6@ FAM
+1 HUSB @I12@
+1 WIFE @I11@
+1 CHIL @I18@
+1 MARR
+2 DATE 1965
+2 PLAC Svitavy
+0 @F7@ FAM
+1 HUSB @I13@
+1 WIFE @I15@
+1 CHIL @I19@
+1 CHIL @I20@
+1 MARR
+2 DATE 6 SEP 1974
+2 PLAC Brno
+1 DIV
+2 DATE 1985
+0 @F8@ FAM
+1 HUSB @I13@
+1 WIFE @I16@
+1 CHIL @I21@
+1 CHIL @I22@
+1 MARR
+2 DATE 18 JUN 1988
+2 PLAC Brno
+0 @F9@ FAM
+1 HUSB @I17@
+1 WIFE @I14@
+1 CHIL @I23@
+1 CHIL @I24@
+1 MARR
+2 DATE 1978
+2 PLAC Brno
+0 @F10@ FAM
+1 HUSB @I19@
+1 WIFE @I25@
+1 CHIL @I26@
+1 CHIL @I27@
+0 TRLR
