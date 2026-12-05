@@ -14,7 +14,8 @@ export async function prepareTree(userId: string, params: TreeParams) {
   const kind: TreeKind = params.typ && params.typ in KINDS ? (params.typ as TreeKind) : "predci";
   const generations = Math.min(8, Math.max(3, Number(params.gen) || (kind === "predci" ? 5 : 4)));
   // Bez zvolené osoby: nejmladší osoba (u předků) nebo nejstarší (u potomků).
-  const byBirth = [...family.persons].sort((a, b) => (a.birthDate ?? "").localeCompare(b.birthDate ?? ""));
+  const dated = family.persons.filter((p) => p.birthDate);
+  const byBirth = (dated.length ? dated : family.persons).sort((a, b) => (a.birthDate ?? "").localeCompare(b.birthDate ?? ""));
   const root =
     family.persons.find((p) => p.id === params.osoba) ?? (kind === "potomci" ? byBirth[0] : byBirth[byBirth.length - 1]);
   if (!root) return null;
