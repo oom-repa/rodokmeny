@@ -125,7 +125,7 @@ export function exportGedcom(family: Family) {
     }
     if (ps?.divorceDate) {
       line(1, "DIV");
-      line(2, "DATE", formatGedDate(ps.divorceDate, "exact"));
+      line(2, "DATE", formatGedDate(ps.divorceDate, ps.divorcePrecision));
     }
   }
   line(0, "TRLR");
@@ -147,6 +147,7 @@ export type GedFamily = {
   weddingPrecision: string;
   weddingPlace: string | null;
   divorceDate: string | null;
+  divorcePrecision: string;
 };
 export type ParsedGedcom = {
   persons: GedPerson[];
@@ -254,6 +255,7 @@ export function parseGedcom(text: string): ParsedGedcom {
         weddingPrecision: wedding.precision,
         weddingPlace: wedding.place,
         divorceDate: divorce.date,
+        divorcePrecision: divorce.precision,
       });
       for (const c of rec.children) if (!["HUSB", "WIFE", "CHIL", "MARR", "DIV"].includes(c.tag)) ignore(c.tag);
     } else if (!["HEAD", "TRLR"].includes(rec.tag)) {
@@ -299,6 +301,7 @@ export function toFamily(parsed: ParsedGedcom, mapping: Record<string, string | 
         weddingPrecision: f.weddingPrecision,
         weddingPlace: f.weddingPlace,
         divorceDate: f.divorceDate,
+        divorcePrecision: f.divorcePrecision,
       } satisfies Partnership);
     }
     for (const c of f.children) {

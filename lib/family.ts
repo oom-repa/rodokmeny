@@ -28,6 +28,7 @@ export type Partnership = {
   weddingPrecision: string;
   weddingPlace: string | null;
   divorceDate: string | null;
+  divorcePrecision: string;
 };
 
 export type ParentLink = { parentId: string; childId: string; partnershipId: string | null; type: string };

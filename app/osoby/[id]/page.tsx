@@ -173,7 +173,7 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
                   {ps.type === "marriage" ? "manželství" : "partnerství"}
                   {ps.weddingDate && `, svatba ${formatDate(ps.weddingDate, ps.weddingPrecision)}`}
                   {ps.weddingPlace && `, ${ps.weddingPlace}`}
-                  {ps.divorceDate && `, rozvod ${formatDate(ps.divorceDate)}`}
+                  {ps.divorceDate && `, rozvod ${formatDate(ps.divorceDate, ps.divorcePrecision)}`}
                 </p>
                 <details className="text-sm">
                   <summary className="cursor-pointer text-stone-500">upravit svatbu</summary>
@@ -184,7 +184,7 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
                     </select>
                     <input name="wedding" defaultValue={dateInputValue(ps.weddingDate, ps.weddingPrecision)} placeholder="Datum svatby" className="input" />
                     <input name="weddingPlace" defaultValue={ps.weddingPlace ?? ""} list="places" placeholder="Místo svatby" className="input" />
-                    <input name="divorce" defaultValue={dateInputValue(ps.divorceDate)} placeholder="Datum rozvodu" className="input" />
+                    <input name="divorce" defaultValue={dateInputValue(ps.divorceDate, ps.divorcePrecision)} placeholder="Datum rozvodu" className="input" />
                     <button className="btn">Uložit</button>
                   </form>
                 </details>

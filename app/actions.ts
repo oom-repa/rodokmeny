@@ -38,12 +38,14 @@ function personValues(form: FormData) {
 
 function partnershipValues(form: FormData) {
   const wedding = parseDateInput(str(form, "wedding"));
+  const divorce = parseDateInput(str(form, "divorce"));
   return {
     type: str(form, "partnershipType") === "partnership" ? "partnership" : "marriage",
     weddingDate: wedding?.date ?? null,
     weddingPrecision: wedding?.precision ?? "exact",
     weddingPlace: opt(form, "weddingPlace"),
-    divorceDate: parseDateInput(str(form, "divorce"))?.date ?? null,
+    divorceDate: divorce?.date ?? null,
+    divorcePrecision: divorce?.precision ?? "exact",
   };
 }
 

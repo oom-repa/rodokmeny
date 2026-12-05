@@ -30,6 +30,7 @@ export const partnerships = pgTable("partnerships", {
   weddingPrecision: text("wedding_precision").notNull().default("exact"),
   weddingPlace: text("wedding_place"),
   divorceDate: date("divorce_date"),
+  divorcePrecision: text("divorce_precision").notNull().default("exact"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
