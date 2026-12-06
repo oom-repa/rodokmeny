@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
   // Písmo s češtinou pro export PDF.
   outputFileTracingIncludes: {
     "/api/export": ["./public/fonts/*.ttf"],
+    // Ukázková rodina pro nové uživatele (lib/demo-data.ts).
+    "/": ["./seed/ukazkova-rodina.ged"],
   },
   // GEDCOM se nahrává přes server action (limit Vercel funkce je 4,5 MB).
   experimental: {

@@ -27,6 +27,8 @@ npm run db:seed -- vas@email.cz
 npm test && npm run lint && npm run build
 ```
 
+Kdo ještě nemá žádnou osobu, dostane po přihlášení na hlavní stránce ukázkovou rodinu automaticky (`lib/demo-data.ts`).
+
 Ukázkovou rodinu jde nahrát i v appce: GEDCOM → Import → `seed/ukazkova-rodina.ged`.
 
 Docker (záložní cesta): `docker build -t rodokmeny . && docker run -p 8080:3000 --env-file .env.local rodokmeny`.

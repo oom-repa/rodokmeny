@@ -2,6 +2,7 @@ import Link from "next/link";
 import { currentUser } from "@/lib/auth";
 import { loadFamily } from "@/lib/data";
 import { lifeYears } from "@/lib/dates";
+import { ensureDemoData } from "@/lib/demo-data";
 import { fullName } from "@/lib/family";
 
 export default async function Home() {
@@ -26,6 +27,7 @@ export default async function Home() {
     );
   }
 
+  await ensureDemoData(user.id);
   const family = await loadFamily(user.id);
   // Seskupit podle příjmení (rodného, pokud je)
   const groups = new Map<string, typeof family.persons>();
