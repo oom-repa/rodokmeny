@@ -1,8 +1,55 @@
 # Rodokmeny
 
-Osobní evidence rodokmenu: osoby a vztahy (rodiče, partnerství i druhá manželství, kmotři), interaktivní stromy (vývod předků, rozrod potomků, rodina), statistiky, GEDCOM import/export a export stromu do vektorového PDF a SVG. Zadání: [Trello – Program na rodokmeny](https://trello.com/c/Jzsscr9o).
+Osobní evidence rodokmenu: osoby a vztahy (rodiče, partnerství i druhá manželství, kmotři), interaktivní stromy (vývod předků, rozrod potomků, rodina), statistiky, GEDCOM import/export a export stromu do vektorového PDF a SVG.
 
 **Stack:** Next.js 16 (App Router) + TypeScript + Tailwind, Neon Postgres + Drizzle (jen query builder), Neon Auth (Managed Better Auth, e-mail + heslo), Neon Object Storage (portréty, privátní bucket, presigned URL). PDF: `pdfkit` + `svg-to-pdfkit` s vloženým písmem Crimson Text (OFL). Hosting Vercel (`fra1`).
+
+## Kontext
+
+Co appka řeší a proč. Tahle sekce je zadání pro vývojáře a coding agenty; zbytek README popisuje, co je hotové a jak to spustit.
+
+### Problém
+Dostupné programy na rodokmeny jsou buď opuštěné a sotva fungují, nebo umějí málo. Chybí nástroj s příjemným ovládáním, pěknými stromy a kvalitním exportem pro další grafickou práci.
+
+### Pro koho
+Lidé, kteří si vedou vlastní rodokmen.
+
+### Co má appka dělat
+- Osoby: jméno, příjmení, rodné příjmení, pohlaví, narození a úmrtí (datum a místo, i neúplné: jen rok nebo přibližně), povolání, poznámky, portrét.
+- Rychlé zakládání z detailu osoby: přidat otce, matku, sourozence, partnera, dítě s předvyplněnými vazbami.
+- Vztahy: rodič a dítě (biologický, adoptivní), partnerství (manželství nebo partnerství, svatba, rozvod, více partnerství na osobu), kmotr a kmotřenec. Kontroly: nikdo není svým předkem, varování při podezřelých datech.
+- Našeptávání příjmení a míst z už zadaných, předvyplnění příjmení dítěte, upozornění na možnou duplicitu.
+- Stromy jsou jádro: vývod předků (3–8 generací), rozrod potomků, rodinný pohled. Interaktivní, s posunem a přiblížením, karty se jménem, roky a portrétem, čisté pravoúhlé rozložení bez překryvů a s páry vedle sebe.
+- Export stromu do vektorového PDF (A4, A3, A2, orientace, s portréty nebo bez, titulek, vložená písma) a do SVG.
+- Statistiky: počty osob a generací, délka života po generacích, nejčastější jména, příjmení a místa, věk při svatbě a prvním dítěti, narozeniny v měsíci.
+- Import a export GEDCOM s náhledem, mapováním a hlášením chyb.
+- Hledání podle jmen a míst.
+
+### Co záměrně není v rozsahu
+- Historické záznamy a matriky, DNA, společná práce více účtů na jednom stromu, napovídání z cizích databází, mobilní appka, platby.
+
+### Hotovo, když
+1. Založím osobu a přes rychlá tlačítka doplním rodiče, partnery včetně druhého manželství a děti.
+2. Vývod předků na pět generací se vykreslí bez překryvů, s portréty, posun a přiblížení fungují.
+3. Exportuju strom do A3 PDF ve vektoru a do SVG.
+4. Export a import GEDCOM projde tam i zpět; statistiky ukazují délky života a nejčastější jména.
+
+### Kde je potenciál a co má prototyp ověřit
+- Evidence rodokmenu je vyřešená a z velké části zdarma (MyHeritage, FamilySearch, Gramps). Jako byznys nemá smysl; je to osobní nástroj a radost z používání.
+- Odlišit se dá krásou stromů a kvalitou vektorového exportu. To je jádro appky.
+- Dříve zajímavá mezera, čtení starého písma z digitalizovaných matrik, je už obsazená velkým hráčem.
+- Ověřit: je to použitelnější a hezčí než hotové nástroje?
+
+### Rizika a hranice
+- Kvalita exportu je jádro. Když knihovna nezvládne písma nebo složitější kresbu, je to důvod změnit způsob nasazení, ne zadání.
+- V seedu a testovacích souborech jen vymyšlené osoby, nikdy skutečný rodokmen.
+- Vzhled „archivně moderní“: patkové nadpisy, jemný papírový podklad stromu.
+
+### Zásady pro prototyp
+- Řeší se hlavní průchod, ne okrajové stavy. Appka má vypadat jako hotový produkt, uvnitř zůstat jednoduchá.
+- Nemusí být v produkční kvalitě, ale musí jít snadno hlásit a rychle opravovat chyby.
+- Rozhoduje, jestli prototyp ukáže podnikatelský potenciál nápadu.
+- Repo je veřejné: žádná tajemství, v seedu jen vymyšlená data.
 
 ## Struktura
 
