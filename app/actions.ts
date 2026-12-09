@@ -8,6 +8,7 @@ import { loadFamily, ownedPerson } from "@/lib/data";
 import { parseDateInput } from "@/lib/dates";
 import { db } from "@/lib/db";
 import { fullName, wouldCreateCycle, type Family } from "@/lib/family";
+import { importSummary } from "@/lib/feedback-format";
 import { parseGedcom, toFamily } from "@/lib/gedcom";
 import { godparents, parentChild, partnerships, persons, photos } from "@/lib/schema";
 import { portraitKey, uploadUrl } from "@/lib/storage";
@@ -221,7 +222,21 @@ export async function importGedcom(text: string, decisions: Record<string, strin
   const skippedLinks = await insertFamily(user.id, family, existing);
   if (skippedLinks) report.push(`Vazby rodič–dítě vytvářející cyklus přeskočeny: ${skippedLinks}.`);
   revalidatePath("/");
-  return { persons: family.persons.length, partnerships: family.partnerships.length, links: family.links.length - skippedLinks, report };
+  const counts = { persons: family.persons.length, partnerships: family.partnerships.length, links: family.links.length - skippedLinks };
+  const choices = Object.values(mapping);
+  // Hlášení importu pro zpětnou vazbu: jen počty a varování bez jmen.
+  const feedbackReport = importSummary({
+    personsInFile: parsed.persons.length,
+    familiesInFile: parsed.families.length,
+    created: counts.persons,
+    merged: choices.filter(Boolean).length,
+    skipped: choices.filter((c) => c === null).length,
+    partnerships: counts.partnerships,
+    links: counts.links,
+    cycleLinksSkipped: skippedLinks,
+    warnings: parsed.anonReport,
+  });
+  return { ...counts, report, feedbackReport };
 }
 
 async function insertFamily(userId: string, family: Family, existing: Family) {

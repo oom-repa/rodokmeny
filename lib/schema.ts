@@ -1,4 +1,4 @@
-import { date, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import { date, jsonb, pgTable, smallint, text, timestamp, uuid } from "drizzle-orm/pg-core";
 
 // Zrcadlí migrations/*.sql – tabulky se zakládají migracemi, ne Drizzlem.
 
@@ -56,4 +56,22 @@ export const photos = pgTable("photos", {
   personId: uuid("person_id").notNull(),
   storageKey: text("storage_key").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const feedback = pgTable("feedback", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  kind: text("kind").notNull(),
+  message: text("message").notNull().default(""),
+  who: text("who"),
+  ref: text("ref"),
+  rating: smallint("rating"),
+  question: text("question"),
+  attachment: text("attachment"),
+  userId: text("user_id"),
+  account: text("account"),
+  role: text("role"),
+  version: text("version"),
+  context: jsonb("context").notNull().default({}),
+  issueUrl: text("issue_url"),
 });

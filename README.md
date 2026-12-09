@@ -60,6 +60,7 @@ Lidé, kteří si vedou vlastní rodokmen.
 - `lib/data.ts` – čtení z DB, vždy filtrováno podle přihlášeného uživatele (náhrada RLS); `app/actions.ts` – zápisy
 - `app/strom`, `app/api/export` – strom a export; `app/gedcom`, `app/api/gedcom` – GEDCOM; `app/statistiky`, `app/hledat`
 - `migrations/NNN_*.sql` + `scripts/migrate.mjs` – migrace (na Vercelu jen při produkčním buildu)
+- `components/feedback.tsx`, `app/api/feedback`, `lib/feedback*.ts` – zpětná vazba: tlačítko na každé stránce, otázka po prvním exportu stromu a po importu GEDCOM (s hlášením importu bez jmen), `?od=jmeno` → cookie; ukládá se do tabulky `feedback` a s `FEEDBACK_GITHUB_TOKEN` i jako issue do `FEEDBACK_GITHUB_REPO` (výchozí `oom-repa/zpetna-vazba`, štítek `rodokmeny`)
 - `seed/ukazkova-rodina.ged` – vymyšlená ukázková rodina (27 osob, 6 generací, druhé manželství, kmotři, adopce)
 
 ## Spuštění
