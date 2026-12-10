@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { importGedcom, previewGedcom, type ImportPreview } from "@/app/actions";
+import { askFeedback, SendReportButton } from "@/components/feedback";
 
 type Result = Awaited<ReturnType<typeof importGedcom>>;
 
@@ -36,8 +37,15 @@ export function GedcomImport() {
   async function run() {
     setBusy(true);
     try {
-      setResult(await importGedcom(text, decisions));
+      const r = await importGedcom(text, decisions);
+      setResult(r);
       setPreview(null);
+      askFeedback({
+        key: "import",
+        question: "Načetlo se vše správně?",
+        attachment: r.feedbackReport,
+        attachmentLabel: "Přiložit hlášení importu (počty a varování, bez jmen)",
+      });
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     }
@@ -114,6 +122,10 @@ export function GedcomImport() {
               ))}
             </ul>
           )}
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+            <span>Něco se nenačetlo správně?</span>
+            <SendReportButton report={result.feedbackReport} />
+          </div>
         </div>
       )}
     </section>

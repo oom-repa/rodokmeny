@@ -69,7 +69,7 @@ export default async function TreePage({ searchParams }: { searchParams: Promise
 
       <TreeView svg={svg} width={width} height={height} names={names} kind={kind} generations={generations} />
 
-      <form action="/api/export" className="card flex flex-wrap items-end gap-3" data-testid="export-form">
+      <form action="/api/export" className="card flex flex-wrap items-end gap-3" data-testid="export-form" data-feedback-ask="export">
         <input type="hidden" name="osoba" value={root.id} />
         <input type="hidden" name="typ" value={kind} />
         <input type="hidden" name="gen" value={generations} />

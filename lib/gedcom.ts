@@ -155,9 +155,11 @@ export type ParsedGedcom = {
   adoptions: Set<string>; // `${childXref}|${famXref}`
   godparents: { godparent: string; godchild: string }[];
   report: string[];
+  /** Stejná varování bez jmen, míst a hodnot (pro hlášení importu ve zpětné vazbě). */
+  anonReport: string[];
 };
 
-function tree(text: string, report: string[]) {
+function tree(text: string, report: string[], anon: string[]) {
   const root: Node = { tag: "ROOT", value: "", children: [] };
   const stack: Node[] = [root];
   text
@@ -166,9 +168,10 @@ function tree(text: string, report: string[]) {
     .forEach((raw, i) => {
       if (!raw.trim()) return;
       const m = raw.trim().match(/^(\d+)\s+(?:(@[^@]+@)\s+)?(\S+)(?:\s(.*))?$/);
-      if (!m) return report.push(`Řádek ${i + 1}: nečitelný, přeskočen.`);
+      if (!m) return report.push(`Řádek ${i + 1}: nečitelný, přeskočen.`), anon.push("Nečitelný řádek přeskočen.");
       const level = Number(m[1]);
-      if (level > stack.length - 1) return report.push(`Řádek ${i + 1}: chybná úroveň, přeskočen.`);
+      if (level > stack.length - 1)
+        return report.push(`Řádek ${i + 1}: chybná úroveň, přeskočen.`), anon.push("Řádek s chybnou úrovní přeskočen.");
       const node: Node = { tag: m[3].toUpperCase(), value: m[4] ?? "", xref: m[2], children: [] };
       stack.length = level + 1;
       stack[level].children.push(node);
@@ -191,18 +194,22 @@ function noteText(n: Node) {
 
 export function parseGedcom(text: string): ParsedGedcom {
   const report: string[] = [];
+  const anonReport: string[] = [];
   const ignored = new Map<string, number>();
   const ignore = (tag: string) => ignored.set(tag, (ignored.get(tag) ?? 0) + 1);
-  const result: ParsedGedcom = { persons: [], families: [], adoptions: new Set(), godparents: [], report };
+  const result: ParsedGedcom = { persons: [], families: [], adoptions: new Set(), godparents: [], report, anonReport };
 
   const event = (n: Node | undefined, what: string, who: string) => {
     const raw = childValue(n, "DATE");
     const parsed = raw ? parseGedDate(raw) : null;
-    if (raw && !parsed) report.push(`${who}: datum ${what} „${raw}“ nerozpoznáno, vynecháno.`);
+    if (raw && !parsed) {
+      report.push(`${who}: datum ${what} „${raw}“ nerozpoznáno, vynecháno.`);
+      anonReport.push(`Datum ${what} nerozpoznáno, vynecháno.`);
+    }
     return { date: parsed?.date ?? null, precision: parsed?.precision ?? "exact", place: childValue(n, "PLAC") };
   };
 
-  for (const rec of tree(text, report)) {
+  for (const rec of tree(text, report, anonReport)) {
     if (rec.tag === "INDI" && rec.xref) {
       const names = rec.children.filter((c) => c.tag === "NAME");
       const main = names.find((n) => childValue(n, "TYPE")?.toLowerCase() !== "married") ?? names[0];
@@ -217,7 +224,10 @@ export function parseGedcom(text: string): ParsedGedcom {
       const death = event(child(rec, "DEAT"), "úmrtí", who);
       const sex = (childValue(rec, "SEX") ?? "U").toUpperCase();
       const notes = rec.children.filter((c) => c.tag === "NOTE");
-      if (notes.some((n) => n.value.startsWith("@"))) report.push(`${who}: odkazovaná poznámka (NOTE @…@) přeskočena.`);
+      if (notes.some((n) => n.value.startsWith("@"))) {
+        report.push(`${who}: odkazovaná poznámka (NOTE @…@) přeskočena.`);
+        anonReport.push("Odkazovaná poznámka (NOTE @…@) přeskočena.");
+      }
       result.persons.push({
         xref: rec.xref,
         givenName: name.given,
@@ -262,8 +272,11 @@ export function parseGedcom(text: string): ParsedGedcom {
       ignore(rec.tag);
     }
   }
-  if (ignored.size)
-    report.push(`Nepodporované údaje přeskočeny: ${[...ignored].map(([tag, n]) => `${tag} ×${n}`).join(", ")}.`);
+  if (ignored.size) {
+    const line = `Nepodporované údaje přeskočeny: ${[...ignored].map(([tag, n]) => `${tag} ×${n}`).join(", ")}.`;
+    report.push(line);
+    anonReport.push(line); // jen názvy značek GEDCOM a počty
+  }
   return result;
 }
 
