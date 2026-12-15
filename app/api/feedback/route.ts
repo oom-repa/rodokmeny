@@ -1,6 +1,6 @@
 import type { NextRequest } from "next/server";
 import { currentUser } from "@/lib/auth";
-import { DEMO_EMAIL } from "@/lib/demo-account";
+import { isDemoEmail } from "@/lib/demo-account";
 import { saveFeedback } from "@/lib/feedback";
 import { parseFeedbackInput } from "@/lib/feedback-format";
 
@@ -18,7 +18,7 @@ export async function POST(request: NextRequest) {
         ref: ref ? decodeURIComponent(ref).slice(0, 100) : undefined,
         version: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? "dev",
         account: user?.email,
-        role: user ? (user.email === DEMO_EMAIL ? "demo účet" : "vlastník rodokmenu") : undefined,
+        role: user ? (isDemoEmail(user.email) ? "demo účet" : "vlastník rodokmenu") : undefined,
       },
       user?.id,
     );

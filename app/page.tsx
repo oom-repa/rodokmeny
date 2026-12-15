@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DemoLogin } from "@/components/demo-login";
 import { currentUser } from "@/lib/auth";
 import { loadFamily } from "@/lib/data";
 import { lifeYears } from "@/lib/dates";
@@ -15,9 +16,12 @@ export default async function Home() {
           Osobní evidence rodokmenu: osoby a vztahy, interaktivní vývody předků i rozrody potomků, statistiky, GEDCOM a
           export stromu do vektorového PDF.
         </p>
-        <div className="mt-8 flex justify-center gap-3">
-          <Link href="/auth/sign-in" className="btn-primary">
-            Přihlásit
+        <div className="mx-auto mt-8 max-w-sm">
+          <DemoLogin />
+        </div>
+        <div className="mt-6 flex justify-center gap-3">
+          <Link href="/auth/sign-in" className="btn">
+            Přihlásit vlastním účtem
           </Link>
           <Link href="/auth/sign-up" className="btn">
             Registrace
