@@ -51,6 +51,39 @@ Lidé, kteří si vedou vlastní rodokmen.
 - Rozhoduje, jestli prototyp ukáže podnikatelský potenciál nápadu.
 - Repo je veřejné: žádná tajemství, v seedu jen vymyšlená data.
 
+## Demo
+
+Stejný text je v appce na stránce „O tomto demu“ (`app/o-demu/page.tsx`, odkaz z přihlašovací stránky i z menu).
+
+Rodokmeny jsou osobní evidence rodokmenu: zapisujete osoby a jejich vztahy a aplikace z nich kreslí přehledné stromy předků i potomků. Hotový strom jde stáhnout jako vektorové PDF nebo SVG k tisku či další grafické práci. Data se dají přenést z jiných programů a zpět přes formát GEDCOM.
+
+**Role:** jen jedna – *rodopiskyně* (demo jméno `jana`, heslo `demo`, na přihlašovací stránce tlačítko „Vyzkoušet jako rodopiskyně“): vlastní rodokmen vymyšlené rodiny Vávrových (27 osob v 6 generacích). Každý uživatel vidí jen svůj vlastní rodokmen.
+
+**Co je plně funkční**
+- Osoby: zakládání, úpravy a mazání včetně neúplných dat (jen rok, přibližně), míst, povolání, poznámek a portrétů.
+- Rychlá tlačítka v detailu osoby: přidat otce, matku, sourozence, partnera (i druhé manželství), dítě a kmotra s předvyplněnými vazbami.
+- Kontroly: nikdo nemůže být svým předkem, varování u podezřelých dat a možných duplicit, našeptávání příjmení a míst.
+- Stromy: vývod předků (3–8 generací), rozrod potomků a rodinný pohled s posunem a přiblížením.
+- Export stromu do vektorového PDF (A4, A3, A2, na výšku i na šířku, s portréty nebo bez) a do SVG.
+- Statistiky, hledání podle jmen a míst, import a export GEDCOM s náhledem a hlášením chyb.
+- Zpětná vazba tlačítkem na každé stránce.
+
+**Co je simulované**
+- Demo účet je sdílený: kdokoli s tlačítkem „Vyzkoušet jako …“ vidí a mění stejná data. Po ukázce jde vše tlačítkem „Přegenerovat demo data“ (na této stránce a na úvodní stránce demo účtu) vrátit do výchozího stavu.
+- Přihlášení jedním klikem je zkratka jen pro demo; vlastní účty se zakládají registrací, která je teď jen pro pozvané.
+- Ukázková rodina Vávrových je celá vymyšlená, žádná osoba ani místo v ní neodpovídá skutečnému rodokmenu.
+
+**Co zatím chybí**
+- Historické záznamy a matriky, DNA a napovídání z cizích databází (záměrně mimo rozsah).
+- Společná práce více lidí na jednom stromu, mobilní aplikace a platby.
+
+**Ukázka za pět minut**
+1. Klikněte na „Vyzkoušet jako rodopiskyně“. Otevře se seznam osob ukázkové rodiny seskupený podle příjmení.
+2. Otevřete třeba Petra Vávru a ukažte detail osoby, rodiče, partnery a děti. V „Rychle přidat“ klikněte na „+ dítě“ a založte nové dítě – příjmení se předvyplní.
+3. V menu „Stromy“ zvolte vývod předků na 5 generací, posuňte a přibližte strom, pak přepněte na rozrod potomků nejstaršího předka.
+4. Pod stromem stáhněte PDF ve formátu A3 a otevřete ho: je vektorové, jde libovolně přiblížit.
+5. Ukažte „Statistiky“ (délka života, nejčastější jména) a v „GEDCOM“ export celé rodiny do souboru pro jiné programy.
+
 ## Struktura
 
 - `lib/family.ts` – typy, dotazy nad rodinou v paměti, detekce cyklu, varování (podezřelá data, možné duplicity)
@@ -75,7 +108,9 @@ npm run db:seed -- vas@email.cz
 npm test && npm run lint && npm run build
 ```
 
-Kdo ještě nemá žádnou osobu, dostane po přihlášení na hlavní stránce ukázkovou rodinu automaticky (`lib/demo-data.ts`).
+Kdo ještě nemá žádnou osobu, dostane po přihlášení na hlavní stránce ukázkovou rodinu automaticky (`lib/demo-data.ts`). Data ukázkové rodiny se posouvají o celé roky k dnešku (`lib/demo-family.ts`), takže ukázka nestárne.
+
+Přegenerování dema: přihlášený demo účet má na úvodní stránce a na „O tomto demu“ tlačítko „Přegenerovat demo data“. Po potvrzení smaže u všech demo účtů všechny osoby, vztahy a portréty a nahraje znovu výchozí ukázkovou rodinu (`resetDemoData` v `lib/demo-data.ts`). Testy (`npm test`) běží bez databáze, takže v datech žádné zbytky nenechávají.
 
 Ukázkovou rodinu jde nahrát i v appce: GEDCOM → Import → `seed/ukazkova-rodina.ged`.
 
@@ -87,4 +122,4 @@ Projekt napojený na repo, framework **Next.js** (výslovně), region `fra1`, bu
 
 Registrace jen pro pozvané: e-maily nebo domény (`@firma.cz`) z env `ALLOWED_EMAILS` (čárkami, typ *plain*; prázdné = nikdo, přihlášení existujících účtů funguje dál). Kontrolu v `app/api/auth` jde obejít přímým voláním Neon Auth, proto ji skutečně vynucuje blokující webhook Neon Auth `user.before_create` na `https://<adresa appky>/api/neon-auth-webhook` (*Settings → Better Auth → Webhooks*).
 
-Demo pro zájemce: přihlášení jménem `demo` a heslem `demo` server přeloží na demo účet `demo@rodokmeny-demo.cz` (`lib/demo-account.ts`); jeho heslo je jen v env `DEMO_PASSWORD` (ve Vercelu typ sensitive).
+Demo pro zájemce: na přihlašovací i úvodní stránce je tlačítko „Vyzkoušet jako …“ pro každou roli (appka má jednu: rodopiskyně). Přihlásí jedním klikem; ručně jde demo jméno `jana` (nebo dřívější `demo`) a heslo `demo`. Server ho přeloží na demo účet `demo@rodokmeny-demo.cz` (`lib/demo-account.ts`, seznam `DEMO_ACCOUNTS`); jeho skutečné heslo je jen v env `DEMO_PASSWORD` (ve Vercelu typ sensitive, musí být nastavené i pro Preview). Když demo účet ještě neexistuje, server ho při prvním kliknutí sám založí – registrace ani `ALLOWED_EMAILS` nejsou potřeba (demo e-maily webhook vždy pustí).

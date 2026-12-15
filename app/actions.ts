@@ -6,6 +6,8 @@ import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { loadFamily, ownedPerson } from "@/lib/data";
 import { parseDateInput } from "@/lib/dates";
+import { resetDemoData } from "@/lib/demo-data";
+import { isDemoEmail } from "@/lib/demo-account";
 import { db } from "@/lib/db";
 import { fullName, wouldCreateCycle, type Family } from "@/lib/family";
 import { importSummary } from "@/lib/feedback-format";
@@ -258,4 +260,13 @@ async function insertFamily(userId: string, family: Family, existing: Family) {
     if (family.godparents.length) await tx.insert(godparents).values(withUser(family.godparents)).onConflictDoNothing();
   });
   return skipped;
+}
+
+/** Přegenerovat demo data: jen pro přihlášený demo účet; vrátí všechny demo účty do výchozího stavu. */
+export async function resetDemo() {
+  const user = await requireUser();
+  if (!isDemoEmail(user.email)) throw new Error("Přegenerovat jde jen demo data.");
+  await resetDemoData();
+  revalidatePath("/", "layout");
+  redirect("/?demo=obnoveno");
 }
