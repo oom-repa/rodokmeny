@@ -42,7 +42,10 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
         <section className="flex flex-col gap-3">
           <h1 className="text-2xl font-bold">Vyzkoušet demo</h1>
           <p className="text-sm text-stone-600">
-            Jedním klikem bez hesla do ukázkového rodokmenu s vymyšlenou rodinou.
+            Jedním klikem bez hesla do ukázkového rodokmenu s vymyšlenou rodinou.{" "}
+            <Link href="/o-demu" className="link">
+              O tomto demu
+            </Link>
           </p>
           <DemoLogin />
         </section>

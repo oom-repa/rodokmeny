@@ -32,6 +32,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <Link href="/gedcom" className="text-sm hover:text-amber-200">
                   GEDCOM
                 </Link>
+                <Link href="/o-demu" className="text-sm hover:text-amber-200">
+                  O demu
+                </Link>
                 <form action="/hledat" className="ml-auto">
                   <input
                     name="q"
@@ -45,9 +48,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 </span>
               </>
             ) : (
-              <Link href="/auth/sign-in" className="ml-auto text-sm">
-                Přihlásit
-              </Link>
+              <>
+                <Link href="/o-demu" className="ml-auto text-sm hover:text-amber-200">
+                  O tomto demu
+                </Link>
+                <Link href="/auth/sign-in" className="text-sm hover:text-amber-200">
+                  Přihlásit
+                </Link>
+              </>
             )}
           </nav>
         </header>

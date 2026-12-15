@@ -26,6 +26,9 @@ export default async function Home() {
           <Link href="/auth/sign-up" className="btn">
             Registrace
           </Link>
+          <Link href="/o-demu" className="btn">
+            O tomto demu
+          </Link>
         </div>
       </div>
     );
