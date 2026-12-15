@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DemoLogin } from "@/components/demo-login";
+import { ResetDemoButton } from "@/components/reset-demo-button";
 import { currentUser } from "@/lib/auth";
 import { DEMO_ACCOUNTS, isDemoEmail } from "@/lib/demo-account";
 
@@ -19,7 +20,7 @@ const WORKS = [
 ];
 
 const SIMULATED = [
-  "Demo účet je sdílený: kdokoli s tlačítkem „Vyzkoušet jako …“ vidí a mění stejná data. Po ukázce jde vše vrátit do výchozího stavu.",
+  "Demo účet je sdílený: kdokoli s tlačítkem „Vyzkoušet jako …“ vidí a mění stejná data. Po ukázce jde vše tlačítkem „Přegenerovat demo data“ (na této stránce a na úvodní stránce demo účtu) vrátit do výchozího stavu.",
   "Přihlášení jedním klikem je zkratka jen pro demo; vlastní účty se zakládají registrací, která je teď jen pro pozvané.",
   "Ukázková rodina Vávrových je celá vymyšlená, žádná osoba ani místo v ní neodpovídá skutečnému rodokmenu.",
 ];
@@ -101,6 +102,16 @@ export default async function AboutDemoPage() {
         </ol>
       </section>
 
+      {onDemo && (
+        <section className="card space-y-2">
+          <h2>Vrátit demo do výchozího stavu</h2>
+          <p className="text-stone-600">
+            Smaže všechny změny ve všech demo účtech (přidané i upravené osoby, vztahy, portréty) a nahraje znovu výchozí
+            ukázkovou rodinu s daty posunutými k dnešku. Jde to opakovat kdykoli.
+          </p>
+          <ResetDemoButton />
+        </section>
+      )}
       {!user && (
         <section className="mx-auto max-w-sm">
           <DemoLogin />

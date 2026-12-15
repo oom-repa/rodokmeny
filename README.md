@@ -69,7 +69,7 @@ Rodokmeny jsou osobní evidence rodokmenu: zapisujete osoby a jejich vztahy a ap
 - Zpětná vazba tlačítkem na každé stránce.
 
 **Co je simulované**
-- Demo účet je sdílený: kdokoli s tlačítkem „Vyzkoušet jako …“ vidí a mění stejná data. Po ukázce jde vše vrátit do výchozího stavu.
+- Demo účet je sdílený: kdokoli s tlačítkem „Vyzkoušet jako …“ vidí a mění stejná data. Po ukázce jde vše tlačítkem „Přegenerovat demo data“ (na této stránce a na úvodní stránce demo účtu) vrátit do výchozího stavu.
 - Přihlášení jedním klikem je zkratka jen pro demo; vlastní účty se zakládají registrací, která je teď jen pro pozvané.
 - Ukázková rodina Vávrových je celá vymyšlená, žádná osoba ani místo v ní neodpovídá skutečnému rodokmenu.
 
@@ -108,7 +108,9 @@ npm run db:seed -- vas@email.cz
 npm test && npm run lint && npm run build
 ```
 
-Kdo ještě nemá žádnou osobu, dostane po přihlášení na hlavní stránce ukázkovou rodinu automaticky (`lib/demo-data.ts`).
+Kdo ještě nemá žádnou osobu, dostane po přihlášení na hlavní stránce ukázkovou rodinu automaticky (`lib/demo-data.ts`). Data ukázkové rodiny se posouvají o celé roky k dnešku (`lib/demo-family.ts`), takže ukázka nestárne.
+
+Přegenerování dema: přihlášený demo účet má na úvodní stránce a na „O tomto demu“ tlačítko „Přegenerovat demo data“. Po potvrzení smaže u všech demo účtů všechny osoby, vztahy a portréty a nahraje znovu výchozí ukázkovou rodinu (`resetDemoData` v `lib/demo-data.ts`). Testy (`npm test`) běží bez databáze, takže v datech žádné zbytky nenechávají.
 
 Ukázkovou rodinu jde nahrát i v appce: GEDCOM → Import → `seed/ukazkova-rodina.ged`.
 

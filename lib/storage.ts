@@ -1,4 +1,4 @@
-import { GetObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import { DeleteObjectsCommand, GetObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
 // Neon Object Storage (S3 API), privátní bucket. Prohlížeč dostává jen krátkodobé presigned URL,
@@ -41,4 +41,12 @@ export function downloadUrl(key: string) {
 export async function readObject(key: string) {
   const response = await s3().send(new GetObjectCommand({ Bucket: bucket(), Key: key }));
   return response.Body!.transformToByteArray();
+}
+
+/** Smaže soubory podle klíčů (po dávkách po 1000, víc S3 API nebere). */
+export async function deleteObjects(keys: string[]) {
+  for (let i = 0; i < keys.length; i += 1000) {
+    const batch = keys.slice(i, i + 1000);
+    await s3().send(new DeleteObjectsCommand({ Bucket: bucket(), Delete: { Objects: batch.map((Key) => ({ Key })), Quiet: true } }));
+  }
 }

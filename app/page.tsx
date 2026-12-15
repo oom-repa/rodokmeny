@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { DemoLogin } from "@/components/demo-login";
+import { ResetDemoButton } from "@/components/reset-demo-button";
 import { currentUser } from "@/lib/auth";
 import { loadFamily } from "@/lib/data";
 import { lifeYears } from "@/lib/dates";
+import { isDemoEmail } from "@/lib/demo-account";
 import { ensureDemoData } from "@/lib/demo-data";
 import { fullName } from "@/lib/family";
 
-export default async function Home() {
+export default async function Home({ searchParams }: { searchParams: Promise<{ demo?: string }> }) {
   const user = await currentUser();
   if (!user) {
     return (
@@ -35,6 +37,8 @@ export default async function Home() {
   }
 
   await ensureDemoData(user.id);
+  const onDemo = isDemoEmail(user.email);
+  const { demo } = await searchParams;
   const family = await loadFamily(user.id);
   // Seskupit podle příjmení (rodného, pokud je)
   const groups = new Map<string, typeof family.persons>();
@@ -53,7 +57,8 @@ export default async function Home() {
             {family.persons.length} osob, {family.partnerships.length} partnerství
           </p>
         </div>
-        <div className="ml-auto flex gap-2">
+        <div className="ml-auto flex flex-wrap gap-2">
+          {onDemo && <ResetDemoButton />}
           <Link href="/gedcom" className="btn">
             Import GEDCOM
           </Link>
@@ -62,6 +67,12 @@ export default async function Home() {
           </Link>
         </div>
       </div>
+
+      {onDemo && demo === "obnoveno" && (
+        <p className="rounded-lg border border-emerald-300 bg-emerald-50 px-4 py-2 text-sm text-emerald-900">
+          Demo data jsou přegenerovaná – ukázková rodina je zase ve výchozím stavu.
+        </p>
+      )}
 
       {family.persons.length === 0 ? (
         <div className="card text-center text-stone-600">
