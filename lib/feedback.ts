@@ -1,6 +1,7 @@
 import { db } from "@/lib/db";
 import { issueBody, issueTitle, type FeedbackRecord } from "@/lib/feedback-format";
 import { feedback } from "@/lib/schema";
+import { GITHUB_TIMEOUT_MS } from "@/lib/feedback-limit";
 
 const DEFAULT_REPO = "oom-repa/zpetna-vazba";
 const LABEL = "rodokmeny";
@@ -12,6 +13,7 @@ async function createIssue(f: FeedbackRecord) {
   const repo = process.env.FEEDBACK_GITHUB_REPO || DEFAULT_REPO;
   const res = await fetch(`https://api.github.com/repos/${repo}/issues`, {
     method: "POST",
+    signal: AbortSignal.timeout(GITHUB_TIMEOUT_MS),
     headers: {
       Authorization: `Bearer ${token}`,
       Accept: "application/vnd.github+json",
