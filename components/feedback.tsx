@@ -40,7 +40,7 @@ export async function sendFeedback(data: Omit<FeedbackInput, "context">) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ ...data, context: context() }),
   });
-  if (!res.ok) throw new Error("Zpětnou vazbu se nepodařilo odeslat.");
+  if (!res.ok) throw new Error(res.status === 429 ? ((await res.json().catch(() => null)) as { error?: string } | null)?.error : "Odeslání se nepovedlo, zkuste to prosím znovu.");
 }
 
 /** Zeptá se jednou otázkou (pokud se na ni ještě neptal a v této návštěvě se ještě na nic neptal). */
@@ -165,16 +165,18 @@ export function FeedbackWidget() {
 
 function useSend() {
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [error, setError] = useState("");
   async function send(data: Omit<FeedbackInput, "context">) {
     setState("sending");
     try {
       await sendFeedback(data);
       setState("sent");
-    } catch {
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Odeslání se nepovedlo, zkuste to prosím znovu.");
       setState("error");
     }
   }
-  return { state, send };
+  return { state, error, send };
 }
 
 function Card({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
@@ -195,7 +197,7 @@ function FeedbackPanel({ onClose }: { onClose: () => void }) {
   const [kind, setKind] = useState<FeedbackKind>("chyba");
   const [message, setMessage] = useState("");
   const [who, setWho] = useState("");
-  const { state, send } = useSend();
+  const { state, error, send } = useSend();
   const dictation = useDictation((t) => setMessage((m) => (m ? `${m} ${t}` : t)));
 
   useEffect(() => {
@@ -257,7 +259,7 @@ function FeedbackPanel({ onClose }: { onClose: () => void }) {
           Přiloží se adresa stránky, verze appky, přihlášený účet, prohlížeč a velikost okna a poslední chyba z konzole. Nikdy
           obsah vašeho rodokmenu.
         </p>
-        {state === "error" && <p className="text-sm text-red-700">Odeslání se nepovedlo, zkuste to prosím znovu.</p>}
+        {state === "error" && <p className="text-sm text-red-700">{error}</p>}
         <button className="btn-primary w-full" disabled={state === "sending" || !message.trim()}>
           {state === "sending" ? "Odesílám…" : "Odeslat"}
         </button>
@@ -270,7 +272,7 @@ function AskCard({ ask, onClose }: { ask: Ask; onClose: () => void }) {
   const [rating, setRating] = useState<1 | -1 | undefined>();
   const [message, setMessage] = useState("");
   const [attach, setAttach] = useState(true);
-  const { state, send } = useSend();
+  const { state, error, send } = useSend();
 
   if (state === "sent")
     return (
@@ -302,7 +304,7 @@ function AskCard({ ask, onClose }: { ask: Ask; onClose: () => void }) {
           </details>
         </div>
       )}
-      {state === "error" && <p className="text-sm text-red-700">Odeslání se nepovedlo.</p>}
+      {state === "error" && <p className="text-sm text-red-700">{error}</p>}
       <button
         className="btn-primary w-full"
         disabled={state === "sending" || (!rating && !message.trim())}
