@@ -1,5 +1,7 @@
 # Rodokmeny
 
+**Běží na:** https://rodokmeny-liard.vercel.app
+
 Osobní evidence rodokmenu: osoby a vztahy (rodiče, partnerství i druhá manželství, kmotři), interaktivní stromy (vývod předků, rozrod potomků, rodina), statistiky, GEDCOM import/export a export stromu do vektorového PDF a SVG.
 
 **Stack:** Next.js 16 (App Router) + TypeScript + Tailwind, Neon Postgres + Drizzle (jen query builder), Neon Auth (Managed Better Auth, e-mail + heslo), Neon Object Storage (portréty, privátní bucket, presigned URL). PDF: `pdfkit` + `svg-to-pdfkit` s vloženým písmem Crimson Text (OFL). Hosting Vercel (`fra1`).
